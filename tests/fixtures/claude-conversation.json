@@ -1,0 +1,244 @@
+{
+  "uuid": "00000000-0000-4000-8000-0000000000aa",
+  "name": "A \"synthetic\" chat",
+  "model": "claude-synthetic-1",
+  "created_at": "2025-01-01T00:00:00.000Z",
+  "updated_at": "2025-01-01T01:00:00.000Z",
+  "current_leaf_message_uuid": "00000000-0000-4000-8000-000000000010",
+  "chat_messages": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000000",
+      "sender": "human",
+      "index": 0,
+      "text": "",
+      "content": [{ "type": "text", "text": "Please review the pasted notes." }],
+      "attachments": [
+        {
+          "file_name": "",
+          "file_type": "txt",
+          "file_size": 24,
+          "extracted_content": "Note line 1\nNote line 2"
+        }
+      ],
+      "files": [
+        { "file_kind": "blob", "file_name": "synthetic-report.pdf" },
+        { "file_kind": "image", "file_name": "diagram.png" }
+      ],
+      "stop_reason": null
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000002",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000001",
+      "sender": "assistant",
+      "index": 1,
+      "text": "",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "summaries": [{ "summary": "THINKING SUMMARY" }]
+        },
+        {
+          "type": "tool_use",
+          "name": "web_search",
+          "input": { "query": "WEB SEARCH QUERY" }
+        },
+        {
+          "type": "tool_result",
+          "name": "web_search",
+          "is_error": false,
+          "content": [
+            {
+              "type": "knowledge",
+              "title": "Page A",
+              "url": "https://example.com/a",
+              "text": "WEB SEARCH RESULT"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Option A is faster. Option B is cheaper. Both are synthetic.",
+          "citations": [
+            {
+              "uuid": "00000000-0000-4000-8000-0000000000c1",
+              "start_index": 0,
+              "end_index": 19,
+              "url": "https://example.com/a",
+              "title": "Page A",
+              "origin_tool_name": "web_search"
+            },
+            {
+              "uuid": "00000000-0000-4000-8000-0000000000c2",
+              "start_index": 0,
+              "end_index": 19,
+              "url": "https://example.org/b",
+              "title": "Page B",
+              "origin_tool_name": "web_search"
+            },
+            {
+              "uuid": "00000000-0000-4000-8000-0000000000c3",
+              "start_index": 20,
+              "end_index": 40,
+              "url": "https://example.com/a",
+              "title": "Page A",
+              "origin_tool_name": "web_search"
+            },
+            {
+              "uuid": "00000000-0000-4000-8000-0000000000c4",
+              "start_index": 41,
+              "end_index": 60,
+              "url": "https://example.net/c",
+              "origin_tool_name": "web_search"
+            },
+            {
+              "uuid": "00000000-0000-4000-8000-0000000000c5",
+              "start_index": 41,
+              "end_index": 120,
+              "url": "https://example.net/d",
+              "title": "Page D",
+              "origin_tool_name": "web_search"
+            }
+          ]
+        }
+      ],
+      "attachments": [],
+      "files": [],
+      "stop_reason": "end_turn"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000003",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000002",
+      "sender": "human",
+      "index": 2,
+      "text": "",
+      "content": [{ "type": "text", "text": "EXCLUDED BRANCH QUESTION" }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": null
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000004",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000003",
+      "sender": "assistant",
+      "index": 3,
+      "text": "",
+      "content": [{ "type": "text", "text": "EXCLUDED BRANCH ANSWER" }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": "end_turn"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000005",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000002",
+      "sender": "human",
+      "index": 4,
+      "text": "",
+      "content": [{ "type": "text", "text": "Ask me which option I prefer." }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": null
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000006",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000005",
+      "sender": "assistant",
+      "index": 5,
+      "text": "",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "summaries": [{ "summary": "THINKING SUMMARY" }]
+        },
+        {
+          "type": "tool_use",
+          "name": "ask_user_input_v0",
+          "input": {
+            "questions": [{ "question": "Which option?", "options": ["Option A", "Option B"] }]
+          }
+        },
+        {
+          "type": "tool_result",
+          "name": "ask_user_input_v0",
+          "is_error": false,
+          "content": [{ "type": "text", "text": "TOOL RESULT" }]
+        }
+      ],
+      "attachments": [],
+      "files": [],
+      "stop_reason": "end_turn"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000007",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000006",
+      "sender": "human",
+      "index": 6,
+      "text": "",
+      "content": [{ "type": "text", "text": "Q: Which option?\nA: Option B" }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": null
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000008",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000007",
+      "sender": "assistant",
+      "index": 7,
+      "text": "",
+      "content": [
+        {
+          "type": "text",
+          "text": "Here is a snippet:\n\n```js\nconsole.log(\"B\");\n```"
+        },
+        {
+          "type": "tool_use",
+          "name": "message_compose_v1",
+          "input": {
+            "variants": [
+              {
+                "label": "Formal",
+                "subject": "Option B",
+                "body": "Dear team,\n\nWe chose Option B."
+              },
+              { "label": "Casual", "body": "Hey, going with B." }
+            ]
+          }
+        },
+        {
+          "type": "tool_result",
+          "name": "message_compose_v1",
+          "is_error": false,
+          "content": [{ "type": "text", "text": "TOOL RESULT" }]
+        },
+        { "type": "text", "text": "Let me know if you want changes." }
+      ],
+      "attachments": [],
+      "files": [],
+      "stop_reason": "end_turn"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000009",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000008",
+      "sender": "human",
+      "index": 8,
+      "text": "",
+      "content": [{ "type": "text", "text": "Now write a long essay." }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": null
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000010",
+      "parent_message_uuid": "00000000-0000-4000-8000-000000000009",
+      "sender": "assistant",
+      "index": 9,
+      "text": "",
+      "content": [{ "type": "text", "text": "The essay begins" }],
+      "attachments": [],
+      "files": [],
+      "stop_reason": "user_canceled"
+    }
+  ]
+}

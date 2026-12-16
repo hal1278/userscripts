@@ -98,6 +98,61 @@ The RPC returns positional arrays without keys and is not documented, so this sc
 fragile than the ChatGPT one. It reads only a few shallow positions and skips what does not fit.
 Check the output.
 
+### Claude Markdown Handoff
+
+[`scripts/claude-markdown-export.user.js`](scripts/claude-markdown-export.user.js)
+· [Specification (Japanese)](docs/claude-markdown-export.md)
+
+Copies the claude.ai conversation that is open in the current tab to the clipboard as Markdown.
+Only the branch shown on screen is exported (the path from the root to
+`current_leaf_message_uuid`).
+
+- Install: open the [raw file](https://raw.githubusercontent.com/hal1278/userscripts/main/scripts/claude-markdown-export.user.js) with Violentmonkey enabled.
+- Use: on `https://claude.ai/chat/<uuid>`, open the Violentmonkey menu and choose
+  **Copy conversation as Markdown**.
+- It reads the conversation through the same endpoint the claude.ai web app uses
+  (`/api/organizations/<org>/chat_conversations/<id>`), with the organization from the
+  `lastActiveOrg` cookie. Nothing is sent anywhere else, and it does not read the page DOM.
+- Kept: the text of user and Claude messages, choice prompts (`ask_user_input`) as `*[choices]*`,
+  message drafts (`message_compose`) as `*[draft: …]*`, and pasted long text as `*[pasted text]*`.
+  Dropped: thinking, other tool calls and their results. Uploaded files become `*[file: <name>]*`.
+- Web search citations become `[n]` markers at the end of the cited sentence, with a numbered
+  `Sources:` list after each response, outside the fence.
+- The API has only the conversation's current model, so it goes in the front matter as
+  `current_model` instead of in each heading. A response that did not end normally is headed
+  `## Claude (stopped: <stop_reason>)`.
+- Message bodies are fenced the same way as in the other scripts.
+
+Output:
+
+````
+---
+title: "<title>"
+conversation_id: <uuid>
+current_model: <model>
+created: <ISO 8601>
+exported: <ISO 8601>
+url: https://claude.ai/chat/<uuid>
+---
+
+## User
+
+```markdown
+...
+```
+
+## Claude
+
+```markdown
+... [1]
+```
+
+Sources:
+1. [<title>](<url>)
+````
+
+The claude.ai API is unofficial, so the script is best effort like the others. Check the output.
+
 ## Development
 
 ```bash
