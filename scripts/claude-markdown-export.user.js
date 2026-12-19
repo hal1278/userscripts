@@ -61,7 +61,7 @@
       messages.filter((m) => typeof m.uuid === "string").map((m) => [m.uuid, m]),
     );
     let id = conversation?.current_leaf_message_uuid;
-    if (!byId.has(id)) id = messages.at(-1)?.uuid;
+    if (!byId.has(id)) id = messages.findLast((m) => byId.has(m.uuid))?.uuid;
     const path = [];
     const visited = new Set();
     while (byId.has(id) && !visited.has(id)) {
@@ -99,6 +99,11 @@
       }
       const end = citation.end_index;
       if (!Number.isInteger(end) || end < 0 || end > text.length) continue;
+      // The unit of end_index (UTF-16 or code points) is unconfirmed; never
+      // split a surrogate pair, so the text survives either way.
+      if (/[\uD800-\uDBFF]/.test(text[end - 1] ?? "") && /[\uDC00-\uDFFF]/.test(text[end] ?? "")) {
+        continue;
+      }
       const numbers = markers.get(end) ?? [];
       const number = sources.get(source.url).number;
       if (!numbers.includes(number)) numbers.push(number);
@@ -202,7 +207,9 @@
         .trim()
         .replace(/\s+/g, " ")
         .replace(/[\\[\]]/g, "\\$&");
-      return `${number}. ${label ? `[${label}](${url})` : url}`;
+      // Angle brackets keep a URL with parentheses or spaces whole as a link target.
+      const target = /[\s()]/.test(url) ? `<${url}>` : url;
+      return `${number}. ${label ? `[${label}](${target})` : url}`;
     });
     const sourceList = list.length > 0 ? `\n\nSources:\n${list.join("\n")}` : "";
     return `${heading}\n\n${body}${sourceList}`;

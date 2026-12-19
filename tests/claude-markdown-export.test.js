@@ -119,6 +119,16 @@ describe("buildLinearPath", () => {
     );
   });
 
+  it("falls back to the last message with a uuid", () => {
+    const path = buildLinearPath({
+      chat_messages: [{ uuid: "a" }, { uuid: "b", parent_message_uuid: "a" }, {}],
+    });
+    assert.deepEqual(
+      path.map((m) => m.uuid),
+      ["a", "b"],
+    );
+  });
+
   it("ignores messages without a string uuid", () => {
     const path = buildLinearPath({
       current_leaf_message_uuid: "b",
@@ -206,6 +216,13 @@ describe("insertCitations", () => {
       ),
       "B.[2] A.[1]",
     );
+  });
+
+  it("does not split a surrogate pair", () => {
+    const sources = new Map();
+    const citations = [cite("https://example.com/a", 1), cite("https://example.com/b", 3)];
+    assert.equal(insertCitations("😀x", citations, sources), "😀x[2]");
+    assert.equal(sources.size, 2);
   });
 
   it("sorts numbers at one position", () => {
@@ -348,6 +365,20 @@ describe("messageToSection", () => {
       messageToSection(m),
       `## Claude\n\n${fenced("A.[1]")}\n\nSources:\n1. [\\[x\\] C:\\\\dir\\\\](https://example.com/a)`,
     );
+  });
+
+  it("wraps a source URL with parentheses in angle brackets", () => {
+    const m = {
+      sender: "assistant",
+      content: [
+        {
+          type: "text",
+          text: "A.",
+          citations: [{ url: "https://example.org/a)b", title: "Example", end_index: 2 }],
+        },
+      ],
+    };
+    assert.match(messageToSection(m), /^1\. \[Example\]\(<https:\/\/example\.org\/a\)b>\)$/m);
   });
 
   it("skips files that are not objects and empty cited text", () => {
